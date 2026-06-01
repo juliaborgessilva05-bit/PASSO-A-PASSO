@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'nonce-agrinho2026';
+        style-src 'self' 'nonce-agrinho2026' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data:;
+        form-action 'self';
+        base-uri 'self';
+        frame-ancestors 'none';
+    ">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+    <title>AgroIrriga — Irrigação Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" nonce="agrinho2026">
+    <link rel="stylesheet" href="style.css" nonce="agrinho2026">
+</head>
+<body>
+ 
+    <!-- HEADER -->
+    <header id="topo">
+        <div class="header-inner">
+            <a href="#topo" class="logo" aria-label="AgroIrriga início">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                    <circle cx="17" cy="17" r="17" fill="#4a7c3f"/>
+                    <path d="M17 6 C10 12 8 18 12 22 C14 24 17 25 17 25 C17 25 20 24 22 22 C26 18 24 12 17 6Z" fill="#c8e6b0"/>
+                    <path d="M17 10 C17 10 17 20 17 25" stroke="#4a7c3f" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M17 16 C15 14 13 14 12 15" stroke="#4a7c3f" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M17 19 C19 17 21 17 22 18" stroke="#4a7c3f" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                <span>AgroIrriga</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="mainNav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#tipos">Tipos</a></li>
+                    <li><a href="#dados">Dados</a></li>
+                    <li><a href="#contato" class="nav-cta">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+ 
+    <!-- HERO -->
+    <section id="inicio" class="hero" aria-labelledby="heroTitle">
+        <div class="hero-bg" aria-hidden="true">
+            <!-- Campo de trigo SVG -->
+            <svg class="field-svg" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#e8f5e0"/>
+                        <stop offset="100%" stop-color="#b8d98c"/>
+                    </linearGradient>
+                    <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7a5c3a"/>
+                        <stop offset="100%" stop-color="#5c3d1e"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1440" height="300" fill="url(#skyGrad)"/>
+                <!-- Solo -->
+                <rect y="220" width="1440" height="80" fill="url(#soilGrad)" rx="0"/>
+                <!-- Trigo estilizado repetido -->
+                <g id="wheat" class="wheat-anim">
+                    <line x1="0" y1="220" x2="0" y2="170" stroke="#c8a84b" stroke-width="2"/>
+                    <ellipse cx="0" cy="165" rx="4" ry="8" fill="#e8c76a" transform="rotate(-8,0,165)"/>
+                    <ellipse cx="-3" cy="172" rx="3" ry="6" fill="#d4b54a" transform="rotate(-20,−3,172)"/>
+                    <ellipse cx="3" cy="172" rx="3" ry="6" fill="#d4b54a" transform="rotate(20,3,172)"/>
+                </g>
+                <!-- Fileiras de trigo geradas via JS -->
+            </svg>
+            <!-- Gotículas animadas -->
+            <div class="drops" aria-hidden="true">
+                <span class="drop d1"></span>
+                <span class="drop d2"></span>
+                <span class="drop d3"></span>
+                <span class="drop d4"></span>
+                <span class="drop d5"></span>
+            </div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-tag">Projeto Agrinho 2026</p>
+            <h1 id="heroTitle">Irrigação Inteligente<br><em>para o Agro Brasileiro</em></h1>
+            <p class="hero-sub">Tecnologia de precisão que reduz até <strong>50%</strong> do consumo de água e amplia a produtividade no campo.</p>
+            <div class="hero-actions">
+                <a href="#beneficios" class="btn-primary">Explorar Benefícios</a>
+                <a href="#contato" class="btn-outline">Fale Conosco</a>
+            </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+            <span></span>
+        </div>
+    </section>
+ 
+    <!-- SOBRE -->
+    <section id="sobre" class="sobre" aria-labelledby="sobreTitle">
+        <div class="container two-col">
+            <div class="sobre-img" aria-hidden="true">
+                <!-- Ilustração de sensor no campo -->
+                <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="420" height="360" rx="20" fill="#f0f7e8"/>
+                    <!-- Sol -->
+                    <circle cx="340" cy="60" r="36" fill="#f5d060" opacity=".9"/>
+                    <g stroke="#f5d060" stroke-width="3" opacity=".6">
+                        <line x1="340" y1="12" x2="340" y2="2"/>
+                        <line x1="340" y1="118" x2="340" y2="108"/>
+                        <line x1="292" y1="60" x2="282" y2="60"/>
+                        <line x1="398" y1="60" x2="388" y2="60"/>
+                        <line x1="306" y1="26" x2="299" y2="19"/>
+                        <line x1="381" y1="101" x2="374" y2="94"/>
+                        <line x1="374" y1="26" x2="381" y2="19"/>
+                        <line x1="299" y1="101" x2="306" y2="94"/>
+                    </g>
+                    <!-- Céu e terra -->
+                    <rect y="230" width="420" height="130" rx="0" fill="#7a5c3a"/>
+                    <rect y="200" width="420" height="40" rx="0" fill="#8fb85a"/>
+                    <!-- Plantas -->
+                    <g fill="#4a7c3f">
+                        <ellipse cx="60" cy="200" rx="18" ry="30"/>
+                        <rect x="57" y="200" width="6" height="30" fill="#5c3d1e"/>
+                        <ellipse cx="100" cy="195" rx="22" ry="35"/>
+                        <rect x="97" y="200" width="6" height="35" fill="#5c3d1e"/>
+                        <ellipse cx="140" cy="200" rx="15" ry="25"/>
+                        <rect x="137" y="200" width="6" height="25" fill="#5c3d1e"/>
+                    </g>
+                    <!-- Sensor central -->
+                    <rect x="190" y="140" width="40" height="80" rx="8" fill="#2e6b3e" stroke="#c8e6b0" stroke-width="2"/>
+                    <circle cx="210" cy="160" r="10" fill="#7ecb5f"/>
+                    <rect x="198" y="175" width="24" height="4" rx="2" fill="#c8e6b0" opacity=".8"/>
+                    <rect x="198" y="183" width="18" height="4" rx="2" fill="#c8e6b0" opacity=".5"/>
+                    <rect x="204" y="218" width="12" height="40" rx="4" fill="#2e6b3e"/>
+                    <!-- Sinal WiFi do sensor -->
+                    <g stroke="#7ecb5f" stroke-width="2" fill="none" opacity=".8">
+                        <path d="M196 132 Q210 122 224 132"/>
+                        <path d="M190 125 Q210 112 230 125"/>
+                    </g>
+                    <!-- Gotículas de irrigação -->
+                    <g fill="#5bb8f5" opacity=".9">
+                        <ellipse cx="280" cy="180" rx="5" ry="7"/>
+                        <ellipse cx="300" cy="195" rx="4" ry="6"/>
+                        <ellipse cx="265" cy="200" rx="3" ry="5"/>
+                        <ellipse cx="315" cy="175" rx="4" ry="6"/>
+                        <ellipse cx="290" cy="210" rx="3" ry="5"/>
+                    </g>
+                    <!-- Tubulação de gotejamento -->
+                    <line x1="240" y1="230" x2="420" y2="230" stroke="#8fb85a" stroke-width="4" stroke-dasharray="8,4"/>
+                    <g fill="#5bb8f5">
+                        <circle cx="270" cy="240" r="3"/>
+                        <circle cx="310" cy="240" r="3"/>
+                        <circle cx="350" cy="240" r="3"/>
+                        <circle cx="390" cy="240" r="3"/>
+                    </g>
+                    <!-- Label -->
+                    <rect x="155" y="290" width="110" height="28" rx="8" fill="#2e6b3e"/>
+                    <text x="210" y="309" text-anchor="middle" fill="white" font-size="11" font-family="DM Sans, sans-serif" font-weight="500">Sensor IoT no Campo</text>
+                </svg>
+            </div>
+            <div class="sobre-text">
+                <span class="section-label">O que é</span>
+                <h2 id="sobreTitle">Agricultura de Precisão no Brasil</h2>
+                <p>O Brasil é um dos maiores produtores agrícolas do mundo — e a irrigação inteligente é a chave para manter essa liderança de forma sustentável. Com sensores de umidade, dados climáticos em tempo real e automação, o produtor aplica água apenas onde e quando a planta precisa.</p>
+                <p>Isso significa menos desperdício, menor custo operacional e maior resiliência frente às mudanças climáticas que já afetam o Cerrado, o Semiárido e o Sul do país.</p>
+                <ul class="check-list">
+                    <li>Monitoramento remoto via smartphone</li>
+                    <li>Integração com estações meteorológicas</li>
+                    <li>Redução de até 50% no consumo hídrico</li>
+                    <li>Compatível com culturas de grãos, frutas e hortaliças</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- BENEFÍCIOS -->
+    <section id="beneficios" class="beneficios" aria-labelledby="benefTitle">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Por que adotar</span>
+                <h2 id="benefTitle">Benefícios Comprovados</h2>
+            </div>
+            <div class="cards">
+                <article class="card" tabindex="0">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#e8f5e0"/>
+                            <path d="M28 12 C18 22 15 30 20 36 C22 39 25 41 28 41 C31 41 34 39 36 36 C41 30 38 22 28 12Z" fill="#5bb8f5" opacity=".8"/>
+                            <path d="M28 18 C28 18 28 35 28 41" stroke="#2e6b3e" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Economia de Água</h3>
+                    <p>Redução de <strong>30 a 50%</strong> no consumo hídrico em comparação à irrigação convencional, preservando aquíferos e rios.</p>
+                </article>
+                <article class="card" tabindex="0">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#e8f5e0"/>
+                            <rect x="16" y="32" width="6" height="12" rx="2" fill="#c8a84b"/>
+                            <rect x="25" y="24" width="6" height="20" rx="2" fill="#8fb85a"/>
+                            <rect x="34" y="16" width="6" height="28" rx="2" fill="#4a7c3f"/>
+                            <polyline points="19,32 28,24 37,16" stroke="#2e6b3e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Maior Produtividade</h3>
+                    <p>Plantas irrigadas com precisão crescem de forma mais saudável, elevando o rendimento por hectare em até <strong>25%</strong>.</p>
+                </article>
+                <article class="card" tabindex="0">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#e8f5e0"/>
+                            <circle cx="28" cy="28" r="12" stroke="#4a7c3f" stroke-width="2" fill="none"/>
+                            <path d="M22 28 Q25 22 28 20 Q31 22 34 28 Q31 34 28 36 Q25 34 22 28Z" fill="#c8e6b0"/>
+                            <circle cx="28" cy="28" r="3" fill="#4a7c3f"/>
+                        </svg>
+                    </div>
+                    <h3>Sustentabilidade</h3>
+                    <p>Menor lixiviação de nutrientes no solo, redução do uso de fertilizantes e preservação dos biomas ao redor das lavouras.</p>
+                </article>
+                <article class="card" tabindex="0">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#e8f5e0"/>
+                            <rect x="18" y="20" width="20" height="16" rx="3" fill="#2e6b3e"/>
+                            <rect x="22" y="24" width="12" height="8" rx="1" fill="#7ecb5f" opacity=".8"/>
+                            <rect x="24" y="36" width="8" height="4" rx="1" fill="#5c3d1e"/>
+                            <rect x="20" y="40" width="16" height="2" rx="1" fill="#7a5c3a"/>
+                        </svg>
+                    </div>
+                    <h3>Automação Total</h3>
+                    <p>Controle pelo celular ou computador a qualquer hora. Programe ciclos, receba alertas e consulte o histórico de irrigação.</p>
+                </article>
+                <article class="card" tabindex="0">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#e8f5e0"/>
+                            <circle cx="28" cy="26" r="8" fill="#f5d060"/>
+                            <path d="M16 42 Q22 34 28 34 Q34 34 40 42" fill="#c8e6b0"/>
+                            <circle cx="20" cy="30" r="5" fill="#8fb85a" opacity=".7"/>
+                            <circle cx="36" cy="30" r="5" fill="#8fb85a" opacity=".7"/>
+                        </svg>
+                    </div>
+                    <h3>Suporte ao Produtor</h3>
+                    <p>Capacitação técnica, assistência remota e comunidades de troca de experiência entre agricultores de todo o Brasil.</p>
+                </article>
+                <article class="card" tabindex="0">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#e8f5e0"/>
+                            <rect x="15" y="22" width="26" height="18" rx="3" stroke="#2e6b3e" stroke-width="2" fill="none"/>
+                            <path d="M20 22 L20 18 Q20 15 23 15 L33 15 Q36 15 36 18 L36 22" stroke="#2e6b3e" stroke-width="2" fill="none"/>
+                            <path d="M22 31 L26 35 L34 27" stroke="#7ecb5f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Redução de Custos</h3>
+                    <p>Menos gastos com energia elétrica, manutenção de bombas e insumos. O retorno do investimento ocorre em média em <strong>2 anos</strong>.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- TIPOS DE IRRIGAÇÃO -->
+    <section id="tipos" class="tipos" aria-labelledby="tiposTitle">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Tecnologias</span>
+                <h2 id="tiposTitle">Tipos de Irrigação Inteligente</h2>
+            </div>
+            <div class="tipos-grid">
+ 
+                <article class="tipo-card">
+                    <div class="tipo-img" aria-hidden="true">
+                        <svg viewBox="0 0 200 140" fill="none">
+                            <rect width="200" height="140" rx="12" fill="#f0f7e8"/>
+                            <line x1="0" y1="105" x2="200" y2="105" stroke="#8fb85a" stroke-width="4"/>
+                            <!-- Gotejadores -->
+                            <g fill="#5bb8f5">
+                                <circle cx="30" cy="110" r="4"/>
+                                <circle cx="70" cy="110" r="4"/>
+                                <circle cx="110" cy="110" r="4"/>
+                                <circle cx="150" cy="110" r="4"/>
+                            </g>
+                            <!-- Gotículas caindo -->
+                            <g fill="#5bb8f5" opacity=".7">
+                                <ellipse cx="30" cy="120" rx="3" ry="4"/>
+                                <ellipse cx="70" cy="123" rx="2.5" ry="3.5"/>
+                                <ellipse cx="110" cy="118" rx="3" ry="4"/>
+                                <ellipse cx="150" cy="121" rx="2.5" ry="3.5"/>
+                            </g>
+                            <!-- Plantas -->
+                            <g fill="#4a7c3f">
+                                <ellipse cx="30" cy="90" rx="10" ry="16"/>
+                                <rect x="27" y="88" width="6" height="18" fill="#5c3d1e"/>
+                                <ellipse cx="70" cy="85" rx="12" ry="20"/>
+                                <rect x="67" y="85" width="6" height="22" fill="#5c3d1e"/>
+                                <ellipse cx="110" cy="88" rx="10" ry="16"/>
+                                <rect x="107" y="88" width="6" height="18" fill="#5c3d1e"/>
+                                <ellipse cx="150" cy="86" rx="13" ry="19"/>
+                                <rect x="147" y="86" width="6" height="21" fill="#5c3d1e"/>
+                            </g>
+                            <!-- Solo -->
+                            <rect y="104" width="200" height="36" fill="#7a5c3a" rx="0"/>
+                        </svg>
+                    </div>
+                    <div class="tipo-info">
+                        <h3>Gotejamento</h3>
+                        <p>Água entregue diretamente à raiz por emissores de baixa vazão. Ideal para frutas, hortaliças e vinicultura. Alta eficiência hídrica (90–95%).</p>
+                        <span class="tipo-tag">Eficiência: 95%</span>
+                    </div>
+                </article>
+ 
+                <article class="tipo-card">
+                    <div class="tipo-img" aria-hidden="true">
+                        <svg viewBox="0 0 200 140" fill="none">
+                            <rect width="200" height="140" rx="12" fill="#f0f7e8"/>
+                            <!-- Solo -->
+                            <rect y="104" width="200" height="36" fill="#7a5c3a"/>
+                            <rect y="100" width="200" height="8" fill="#8fb85a"/>
+                            <!-- Aspersor -->
+                            <rect x="95" y="80" width="10" height="24" rx="3" fill="#2e6b3e"/>
+                            <rect x="90" y="76" width="20" height="8" rx="4" fill="#4a7c3f"/>
+                            <!-- Arcos de aspersão -->
+                            <g stroke="#5bb8f5" stroke-width="2" fill="none" opacity=".8">
+                                <path d="M100 74 Q70 50 40 65"/>
+                                <path d="M100 74 Q130 50 160 65"/>
+                                <path d="M100 74 Q65 45 30 60" opacity=".5"/>
+                                <path d="M100 74 Q135 45 170 60" opacity=".5"/>
+                            </g>
+                            <!-- Gotículas -->
+                            <g fill="#5bb8f5" opacity=".6">
+                                <circle cx="50" cy="70" r="3"/><circle cx="70" cy="58" r="2.5"/>
+                                <circle cx="90" cy="54" r="2"/><circle cx="110" cy="54" r="2"/>
+                                <circle cx="130" cy="58" r="2.5"/><circle cx="150" cy="70" r="3"/>
+                                <circle cx="42" cy="80" r="2"/><circle cx="160" cy="80" r="2"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="tipo-info">
+                        <h3>Aspersão</h3>
+                        <p>Simula chuva sobre a cultura. Amplamente usado em pastagens, grãos e café. Boa cobertura para áreas extensas.</p>
+                        <span class="tipo-tag">Eficiência: 75%</span>
+                    </div>
+                </article>
+ 
+                <article class="tipo-card">
+                    <div class="tipo-img" aria-hidden="true">
+                        <svg viewBox="0 0 200 140" fill="none">
+                            <rect width="200" height="140" rx="12" fill="#f0f7e8"/>
+                            <rect y="104" width="200" height="36" fill="#7a5c3a"/>
+                            <rect y="100" width="200" height="8" fill="#8fb85a"/>
+                            <!-- Pivô Central representado de cima -->
+                            <circle cx="100" cy="70" r="5" fill="#2e6b3e"/>
+                            <line x1="100" y1="70" x2="175" y2="70" stroke="#2e6b3e" stroke-width="4"/>
+                            <!-- Aspersores no pivô -->
+                            <g fill="#5bb8f5">
+                                <circle cx="120" cy="70" r="3"/>
+                                <circle cx="140" cy="70" r="3"/>
+                                <circle cx="160" cy="70" r="3"/>
+                                <circle cx="175" cy="70" r="3"/>
+                            </g>
+                            <!-- Área irrigada -->
+                            <circle cx="100" cy="70" r="76" stroke="#5bb8f5" stroke-width="1.5" fill="#5bb8f5" opacity=".08" stroke-dasharray="6,4"/>
+                            <!-- Setas de movimento -->
+                            <path d="M175 50 Q168 40 155 42" stroke="#4a7c3f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                            <defs>
+                                <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                    <path d="M0,0 L6,3 L0,6Z" fill="#4a7c3f"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="tipo-info">
+                        <h3>Pivô Central</h3>
+                        <p>Sistema rotativo que cobre grandes áreas circulares. Padrão no cultivo de soja, milho e cana-de-açúcar no Cerrado.</p>
+                        <span class="tipo-tag">Área: até 500 ha</span>
+                    </div>
+                </article>
+ 
+                <article class="tipo-card">
+                    <div class="tipo-img" aria-hidden="true">
+                        <svg viewBox="0 0 200 140" fill="none">
+                            <rect width="200" height="140" rx="12" fill="#f0f7e8"/>
+                            <rect y="104" width="200" height="36" fill="#7a5c3a"/>
+                            <rect y="100" width="200" height="8" fill="#8fb85a"/>
+                            <!-- Microaspersor -->
+                            <rect x="93" y="85" width="14" height="18" rx="3" fill="#2e6b3e"/>
+                            <circle cx="100" cy="84" r="7" fill="#4a7c3f"/>
+                            <!-- Spray pequeno -->
+                            <g stroke="#5bb8f5" stroke-width="1.5" fill="none" opacity=".9">
+                                <path d="M100 77 Q82 62 68 70"/>
+                                <path d="M100 77 Q118 62 132 70"/>
+                                <path d="M100 77 Q78 58 60 68" opacity=".5"/>
+                                <path d="M100 77 Q122 58 140 68" opacity=".5"/>
+                                <path d="M100 77 Q100 55 100 44" opacity=".4"/>
+                            </g>
+                            <!-- Gotículas finas -->
+                            <g fill="#5bb8f5" opacity=".7">
+                                <circle cx="72" cy="72" r="2"/><circle cx="84" cy="64" r="1.5"/>
+                                <circle cx="96" cy="60" r="1.5"/><circle cx="104" cy="60" r="1.5"/>
+                                <circle cx="116" cy="64" r="1.5"/><circle cx="128" cy="72" r="2"/>
+                                <circle cx="100" cy="50" r="1.5"/>
+                            </g>
+                            <!-- Planta ao lado -->
+                            <ellipse cx="44" cy="88" rx="14" ry="20" fill="#4a7c3f"/>
+                            <ellipse cx="156" cy="88" rx="14" ry="20" fill="#4a7c3f"/>
+                        </svg>
+                    </div>
+                    <div class="tipo-info">
+                        <h3>Microaspersão</h3>
+                        <p>Gotículas muito finas aplicadas próximas às plantas. Excelente para pomares, viveiros e culturas perenes.</p>
+                        <span class="tipo-tag">Eficiência: 85%</span>
+                    </div>
+                </article>
+ 
+            </div>
+        </div>
+    </section>
+ 
+    <!-- DADOS / ESTATÍSTICAS -->
+    <section id="dados" class="dados" aria-labelledby="dadosTitle">
+        <div class="container">
+            <div class="section-header light">
+                <span class="section-label">Impacto Real</span>
+                <h2 id="dadosTitle">Números do Agro Brasileiro</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-num" data-target="50">0</span><span class="stat-unit">%</span>
+                    <p>Redução média no consumo de água com irrigação de precisão</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num" data-target="8">0</span><span class="stat-unit">M ha</span>
+                    <p>Hectares irrigados no Brasil (5º maior área irrigada do mundo)</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num" data-target="25">0</span><span class="stat-unit">%</span>
+                    <p>Aumento médio de produtividade com irrigação controlada</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num" data-target="72">0</span><span class="stat-unit">%</span>
+                    <p>Do PIB do agronegócio brasileiro vem de áreas irrigadas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CONTATO -->
+    <section id="contato" class="contato" aria-labelledby="contatoTitle">
+        <div class="container two-col contato-layout">
+            <div class="contato-info">
+                <span class="section-label">Entre em contato</span>
+                <h2 id="contatoTitle">Fale com nossa equipe</h2>
+                <p>Tem dúvidas sobre sistemas de irrigação para sua propriedade? Nossa equipe de agrônomos e engenheiros está pronta para ajudar.</p>
+                <ul class="contato-lista">
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#4a7c3f"/><path d="M6 10 L9 13 L14 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Resposta em até 24 horas
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#4a7c3f"/><path d="M6 10 L9 13 L14 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Consultoria técnica gratuita
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#4a7c3f"/><path d="M6 10 L9 13 L14 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Atendimento em todo o Brasil
+                    </li>
+                </ul>
+            </div>
+            <div class="contato-form-wrap">
+                <form id="contatoForm" novalidate aria-label="Formulário de contato">
+                    <div class="form-group">
+                        <label for="nomeInput">Nome completo</label>
+                        <input type="text" id="nomeInput" name="nome" placeholder="Seu nome" autocomplete="name" maxlength="100" required>
+                        <span class="field-error" id="nomeError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailInput">E-mail</label>
+                        <input type="email" id="emailInput" name="email" placeholder="seu@email.com" autocomplete="email" maxlength="254" required>
+                        <span class="field-error" id="emailError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="assuntoInput">Assunto</label>
+                        <input type="text" id="assuntoInput" name="assunto" placeholder="Ex: Orçamento para gotejamento" maxlength="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="msgInput">Mensagem</label>
+                        <textarea id="msgInput" name="mensagem" placeholder="Descreva sua necessidade..." rows="5" maxlength="1000" required></textarea>
+                        <span class="field-error" id="msgError" role="alert" aria-live="polite"></span>
+                        <span class="char-count" id="charCount">0 / 1000</span>
+                    </div>
+                    <button type="submit" class="btn-primary full-w">Enviar Mensagem</button>
+                    <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner container">
+            <div class="footer-brand">
+                <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                    <circle cx="17" cy="17" r="17" fill="#4a7c3f"/>
+                    <path d="M17 6 C10 12 8 18 12 22 C14 24 17 25 17 25 C17 25 20 24 22 22 C26 18 24 12 17 6Z" fill="#c8e6b0"/>
+                    <path d="M17 10 C17 10 17 20 17 25" stroke="#4a7c3f" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>AgroIrriga</span>
+            </div>
+            <p class="footer-copy">Projeto Agrinho 2026 — Irrigação Inteligente para o Agro Brasileiro</p>
+            <p class="footer-copy small">© 2026 AgroIrriga. Desenvolvido com propósito educacional.</p>
+        </div>
+    </footer>
+ 
+    <script src="script.js" nonce="agrinho2026"></script>
+</body>
+</html>
